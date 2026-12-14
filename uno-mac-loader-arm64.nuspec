@@ -2,14 +2,14 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>uno-mac-loader-arm64</id>
-    <version>3.0.0-beta.2</version>
+    <version>3.0.0-beta.3</version>
     <authors>Fuse Open</authors>
     <owners>Fuse Open</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <license type="expression">MIT</license>
     <projectUrl>https://github.com/fuse-open/mac-loader/</projectUrl>
-    <description>Uno App Loader for .NET 6.0 (macOS arm64 binaries)</description>
-    <copyright>Copyright 2023</copyright>
+    <description>macOS Uno App Loader for .NET 10 (arm64)</description>
+    <copyright>Copyright 2023-2026</copyright>
   </metadata>
   <files>
     <file src="arm64\**\*" target="." />
