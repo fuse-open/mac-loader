@@ -1,7 +1,7 @@
 /.vs/
 /src/bin/
 /src/obj/
+/arm64/
 /x64/
 /*.nupkg
-
 .DS_Store
