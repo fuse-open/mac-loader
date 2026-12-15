@@ -105,7 +105,11 @@ namespace Uno.AppLoader.MonoMac
             GraphicsContextBackend.SetInstance(_unoGC);
             WindowBackend.SetInstance(_unoWindow);
 
-            Window.WillClose += (sender, args) => Bootstrapper.OnAppTerminating(_unoWindow);
+            Window.WillClose += (sender, args) =>
+            {
+                Bootstrapper.OnAppTerminating(_unoWindow);
+                NSApplication.SharedApplication.Terminate(this);
+            };
 
             Window.AcceptsMouseMovedEvents = true;
             Window.MakeFirstResponder(this);
