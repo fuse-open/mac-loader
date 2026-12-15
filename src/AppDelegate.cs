@@ -16,7 +16,8 @@ namespace Uno.AppLoader
 
         public override void DidFinishLaunching(NSNotification notification)
         {
-            var initialWindowSize = new CGRect(0, 0, 375, 667);
+            // iPhone 17 portrait size in points.
+            var initialWindowSize = new CGRect(0, 0, 402, 874);
             var windowStyle = NSWindowStyle.Titled | NSWindowStyle.Resizable | NSWindowStyle.Miniaturizable | NSWindowStyle.Closable;
 
             _control = new UnoGLView(initialWindowSize);
@@ -27,12 +28,14 @@ namespace Uno.AppLoader
             {
                 ContentView = _control
             };
+            _window.SetContentSize(initialWindowSize.Size);
 
             _window.MakeKeyAndOrderFront(_control);
             _control.Initialize();
 
             UnoAppLoader.Load();
             DotNetApplication.Start();
+            _control.UpdateView();
             _control.Run(60.0);
         }
     }

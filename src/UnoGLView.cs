@@ -22,8 +22,6 @@ namespace Uno.AppLoader.MonoMac
         internal uint PressedMouseButtons;
         internal NSEventModifierMask ModifierFlags;
 
-        bool _isInitializedHack;
-
         public event Action PreUpdate;
         public event Action PostDraw;
 
@@ -70,12 +68,6 @@ namespace Uno.AppLoader.MonoMac
 
         void OnUpdateFrame()
         {
-            if(!_isInitializedHack)
-            {
-                Window.SetContentSize(new CGSize(800, 601));
-                _isInitializedHack = true;
-            }
-
             OnPreUpdate();
             if (Application.Current != null)
                 Bootstrapper.OnUpdate();
@@ -299,7 +291,7 @@ namespace Uno.AppLoader.MonoMac
                 _openGLContext.View = this;
         }
 
-        protected void UpdateView()
+        public void UpdateView()
         {
             Size = new Size((int)Bounds.Width, (int)Bounds.Height);
         }
